@@ -41,7 +41,15 @@ jobs:
           "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project
-        run: unzip -o daftarcheh_android_project_for_apk.zip -d project
+        run: |
+          ZIP_PATH=$(find . -type f -name "daftarcheh_android_project_for_apk.zip" -print -quit)
+          if [ -z "$ZIP_PATH" ]; then
+            echo "ZIP file not found!"
+            find . -type f -name "*.zip"
+            exit 1
+          fi
+          echo "Found ZIP: $ZIP_PATH"
+          unzip -o "$ZIP_PATH" -d project
 
       - name: Build APK
         run: cd project && gradle assembleDebug
